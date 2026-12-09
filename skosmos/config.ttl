@@ -1,0 +1,83 @@
+# Configuration de Skosmos, gabarit. skosmos/Dockerfile remplace les
+# @CHAMPS@ à la construction de l'image (valeurs : Makefile, cible refs,
+# et .env). Les options et leur sens : config.ttl.dist de l'image
+# officielle, et le wiki de Skosmos ("Configuration").
+
+@prefix void:    <http://rdfs.org/ns/void#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:      <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosmos: <http://purl.org/net/skosmos#> .
+@prefix isothes: <http://purl.org/iso25964/skos-thes#> .
+@prefix mdrtype: <http://publications.europa.eu/resource/authority/dataset-type/> .
+@prefix :        <#> .
+
+:config a skosmos:Configuration ;
+    # Fuseki sur le réseau du compose, jamais publié hors de lui.
+    skosmos:sparqlEndpoint <http://fuseki:3030/card/sparql> ;
+    # Pas d'index plein texte : la recherche passe par des filtres SPARQL,
+    # assez rapides pour quelques centaines de concepts.
+    skosmos:sparqlDialect "Generic" ;
+    skosmos:sparqlCollationEnabled false ;
+    skosmos:sparqlTimeout 20 ;
+    skosmos:httpTimeout 5 ;
+    skosmos:serviceName "card" ;
+    # Retirée quand PUBLIC_URL est vide (développement) : Skosmos déduit
+    # alors son adresse de la requête, ce qui ne marche pas derrière un
+    # frontal qui ajoute un chemin.
+    skosmos:baseHref "@PUBLIC_URL@" ;
+    skosmos:languages (
+        [ rdfs:label "fr" ; rdf:value "fr-FR" ]
+        [ rdfs:label "en" ; rdf:value "en-GB" ]
+    ) ;
+    skosmos:searchResultsSize 20 ;
+    skosmos:transitiveLimit 1000 ;
+    skosmos:logCaughtExceptions false ;
+    skosmos:logBrowserConsole false ;
+    skosmos:templateCache "/tmp/skosmos-template-cache" ;
+    # Pas de formulaire de retour : aucun courrier ne part d'ici.
+    skosmos:feedbackAddress "" ;
+    skosmos:feedbackSender "" ;
+    skosmos:feedbackEnvelopeSender "" ;
+    skosmos:uiLanguageDropdown false ;
+    skosmos:uiDevMode false ;
+    skosmos:globalPlugins () .
+
+# Le titre est celui du schéma principal de card.ttl (dcterms:title de
+# card:), repris ici parce que Skosmos l'exige dans sa configuration.
+:card a skosmos:Vocabulary, void:Dataset ;
+    dc:title "card : définitions de variables hydroclimatiques"@fr,
+        "card: hydroclimatic variable definitions"@en ;
+    dc:subject :cat_hydroclimate ;
+    dc:type mdrtype:THESAURUS ;
+    void:uriSpace "@URI_SPACE@" ;
+    void:sparqlEndpoint <http://fuseki:3030/card/sparql> ;
+    # Le fichier exact que sert cette instance, à la révision de card
+    # résolue par `make up`.
+    void:dataDump <https://raw.githubusercontent.com/lou-heraut/card/@CARD_COMMIT@/docs/card.ttl> ;
+    skosmos:mainConceptScheme <@URI_SPACE@> ;
+    skosmos:language "fr", "en" ;
+    skosmos:defaultLanguage "fr" ;
+    skosmos:shortName "card" ;
+    skosmos:showTopConcepts "true" ;
+    # Une variable a plusieurs notations (celle de card, celles du SCHAPI),
+    # et Skosmos n'en met qu'une devant le libellé, la première venue
+    # (Concept::getNotation). On les montre donc toutes, en propriété.
+    skosmos:showNotation "false" ;
+    skosmos:showNotationAsProperty "true" ;
+    skosmos:arrayClass isothes:ThesaurusArray ;
+    # Va chercher le libellé d'un concept aligné (Theia/OZCAR...) chez
+    # son éditeur, au moment d'afficher la page.
+    skosmos:loadExternalResources "true" .
+
+:categories a skos:ConceptScheme ;
+    skos:prefLabel "Catégories"@fr, "Categories"@en .
+
+:cat_hydroclimate a skos:Concept ;
+    skos:topConceptOf :categories ;
+    skos:inScheme :categories ;
+    skos:prefLabel "Hydroclimat"@fr, "Hydroclimate"@en .
+
+mdrtype:THESAURUS a skos:Concept ;
+    skos:prefLabel "Thésaurus"@fr, "Thesaurus"@en .

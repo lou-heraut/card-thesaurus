@@ -1,0 +1,30 @@
+# Déploiement VM ; interface : le Makefile (make up / update / logs...).
+# Configuration : fichier .env (copier .env.example).
+
+services:
+  fuseki:
+    build:
+      context: .
+      dockerfile: fuseki/Dockerfile
+      args:
+        CARD_API_URL: ${CARD_API_URL:?définir CARD_API_URL dans .env}
+    restart: unless-stopped
+    environment:
+      JAVA_OPTIONS: ${FUSEKI_JAVA_OPTIONS:--Xmx512m}
+    # Aucun port publié : seul Skosmos la joint, sur le réseau du compose.
+
+  skosmos:
+    build:
+      context: .
+      dockerfile: skosmos/Dockerfile
+      args:
+        PUBLIC_URL: ${PUBLIC_URL:-}
+        URI_SPACE: ${URI_SPACE:-}
+        CARD_COMMIT: ${CARD_COMMIT:-}
+    restart: unless-stopped
+    depends_on:
+      - fuseki
+    ports:
+      # Boucle locale seulement ; l'Apache de la VM expose au monde, avec
+      # le mot de passe (make apache). Port hôte réglable dans .env.
+      - "127.0.0.1:${THESAURUS_PORT:-8002}:80"

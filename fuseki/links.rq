@@ -1,0 +1,26 @@
+# Les renvois d'une variable vers ce qui la sert et la définit.
+#
+# Dans card.ttl, une variable ne rejoint sa fiche que par
+# rdfs:isDefinedBy, vers une adresse qui ne s'ouvre pas tant que rien
+# n'est publié, et Skosmos ne montre pas la fiche, qui n'est pas un
+# concept. On rattache donc à la variable elle-même trois renvois : la
+# page de sa fiche dans card-api, le fichier YAML sur GitHub, et son
+# archive dans Software Heritage. Les deux derniers sont déjà dans
+# card.ttl, sur la fiche. Le premier est neuf.
+#
+# Provisoire : ces renvois reviennent à scripts/generate_skos.py de card
+# (ROADMAP.md). @CARD_API_URL@ est remplacé à la construction de l'image.
+
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+INSERT { ?variable rdfs:seeAlso ?api, ?source, ?archive }
+WHERE {
+  ?variable a skos:Concept ;
+            rdfs:isDefinedBy ?card .
+  ?card dcterms:title ?id ;
+        dcterms:source ?source ;
+        rdfs:seeAlso ?archive .
+  BIND (IRI(CONCAT("@CARD_API_URL@/v1/cards/", ENCODE_FOR_URI(STR(?id)))) AS ?api)
+}

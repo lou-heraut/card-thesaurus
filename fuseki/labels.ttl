@@ -1,0 +1,44 @@
+# Les libellés des propriétés que card.ttl emploie sans les nommer.
+#
+# Skosmos n'affiche une propriété que s'il lui trouve un libellé : dans
+# ses traductions pour les plus courantes (skos:broader, dc:subject...),
+# sinon dans les données (src/model/Concept.php, "only display properties
+# for which we have a label"). Sans ce fichier, la page d'une variable
+# tait ses notations, son unité et toute sa décomposition I-ADOPT, donc
+# ses liens vers Theia/OZCAR.
+#
+# Provisoire, comme links.rq : ces déclarations reviennent à
+# scripts/generate_skos.py de card (ROADMAP.md). Brouillon à relire.
+
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix iop:     <https://w3id.org/iadopt/ont/> .
+@prefix qudt:    <http://qudt.org/schema/qudt/> .
+@prefix cpm:     <http://purl.org/voc/cpm#> .
+
+skos:notation a owl:DatatypeProperty ;
+    rdfs:label "notation"@fr, "notation"@en .
+
+iop:Variable rdfs:label "variable (I-ADOPT)"@fr, "variable (I-ADOPT)"@en .
+
+iop:hasProperty a owl:ObjectProperty ;
+    rdfs:label "propriété (I-ADOPT)"@fr, "property (I-ADOPT)"@en .
+
+iop:hasObjectOfInterest a owl:ObjectProperty ;
+    rdfs:label "objet d'intérêt (I-ADOPT)"@fr, "object of interest (I-ADOPT)"@en .
+
+iop:hasStatisticalModifier a owl:ObjectProperty ;
+    rdfs:label "modificateur statistique (I-ADOPT)"@fr, "statistical modifier (I-ADOPT)"@en .
+
+iop:hasConstraint a owl:ObjectProperty ;
+    rdfs:label "contrainte (I-ADOPT)"@fr, "constraint (I-ADOPT)"@en .
+
+qudt:hasUnit a owl:ObjectProperty ;
+    rdfs:label "unité (QUDT)"@fr, "unit (QUDT)"@en .
+
+qudt:hasQuantityKind a owl:ObjectProperty ;
+    rdfs:label "nature de grandeur (QUDT)"@fr, "quantity kind (QUDT)"@en .
+
+cpm:statisticalMeasure a owl:ObjectProperty ;
+    rdfs:label "mesure statistique (CPM)"@fr, "statistical measure (CPM)"@en .
