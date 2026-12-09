@@ -8,10 +8,22 @@
 
 - Relire `fuseki/labels.ttl` : neuf libellés français et anglais, qui
   s'affichent sur chaque page de variable (Lou).
-- Créer le dépôt `lou-heraut/card-thesaurus` sur GitHub et y pousser ce
-  dépôt. La VM clone en HTTPS, comme pour card-api.
 - Déployer sur la VM (`INSTALL.md`), dont la ligne d'inclusion dans le
   site HTTPS de card-api (Lou, dans son terminal).
+
+## La recherche et la hiérarchie ne montrent pas ce qu'on attend (2026-12-09)
+
+Relevé par Lou sur l'instance locale, pas encore regardé :
+
+- la barre de recherche ne trouve pas `VCN10`
+- la hiérarchie du menu de gauche ne montre pas l'arborescence décidée
+  dans card (`../card/dev/plans/2026-08-14_thesaurus.md`)
+
+Pistes à vérifier, aucune établie. La recherche du dialecte `Generic`
+porte sur les libellés, peut-être pas sur `skos:notation`, et `VCN10`
+n'est qu'une notation. La hiérarchie part des concepts de tête du schéma
+principal (`skosmos:mainConceptScheme`), alors que `card.ttl` répartit
+ses concepts entre plusieurs schémas, ses facettes comprises.
 
 ## Rendre à card ce qui lui revient
 

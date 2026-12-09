@@ -11,6 +11,8 @@ avec l'ouverture au public (`ROADMAP.md`).
 
 ## Non publié
 
+- Le dépôt, public sur GitHub (`lou-heraut/card-thesaurus`), cloné en
+  HTTPS par la VM comme card-api.
 - Le thésaurus de card servi par Skosmos 3.6 et Fuseki 6.3, construit
   depuis le `docs/card.ttl` d'un commit de card résolu au déploiement.
   Fuseki en lecture seule et sans port publié, Skosmos en boucle locale,
