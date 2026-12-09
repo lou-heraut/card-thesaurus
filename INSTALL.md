@@ -27,8 +27,10 @@ card-api). Le thésaurus n'a pas encore son propre nom : il prend un
 chemin dans le site HTTPS de card-api, derrière un mot de passe.
 
 ```bash
-git clone https://github.com/lou-heraut/card-thesaurus.git
-cd card-thesaurus
+# à côté de /opt/card-api, et de la même façon
+sudo mkdir -p /opt/card-thesaurus && sudo chown "$USER": /opt/card-thesaurus
+git clone https://github.com/lou-heraut/card-thesaurus.git /opt/card-thesaurus
+cd /opt/card-thesaurus
 ss -ltn | grep ':8002 '   # rien ne doit répondre, sinon régler THESAURUS_PORT
 free -h                   # il faut environ 350 Mio de libre (cf. plus bas)
 make env       # puis éditer .env : PUBLIC_URL, et THESAURUS_PORT si 8002 est pris
