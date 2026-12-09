@@ -31,6 +31,13 @@ résolue en commit à la construction.
 - **Rien qui nomme la VM** : le domaine et le chemin vivent dans `.env`.
 - **`make apache` ne modifie pas le site de card-api.** Elle dit la ligne
   à ajouter et s'arrête.
+- **Vérifier après toute modification** : `make up` puis `make status`.
+  Un changement de `apache/location.conf` se réessaie derrière un Apache
+  local qui reproduit le site de card-api, comme le 2026-12-09
+  (`INSTALL.md`) : le mot de passe, le chemin sans barre finale, et le
+  reste du site qui doit rester à l'API.
+
+État : livré dans `CHANGELOG.md`, ouvert dans `ROADMAP.md`, rien ici.
 
 > ## À NE JAMAIS FAIRE
 >

@@ -25,4 +25,5 @@ avec l'ouverture au public (`ROADMAP.md`).
 - Essayé le 2026-12-09 en local, derrière un Apache qui reproduit le site
   de card-api : 573 concepts et 68 tableaux servis, mot de passe demandé,
   en-tête `noindex`, ressources et API REST de Skosmos servies sous le
-  chemin, reste du site intact.
+  chemin, reste du site intact. Les deux recettes se construisent aussi
+  sans BuildKit, pour ne pas dépendre de la version de Docker de la VM.

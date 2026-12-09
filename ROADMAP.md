@@ -9,7 +9,9 @@
 - Relire `fuseki/labels.ttl` : neuf libellés français et anglais, qui
   s'affichent sur chaque page de variable (Lou).
 - Déployer sur la VM (`INSTALL.md`), dont la ligne d'inclusion dans le
-  site HTTPS de card-api (Lou, dans son terminal).
+  site HTTPS de card-api (Lou, dans son terminal). Puis vérifier que
+  card-api répond toujours (`/v1/health`) et que `/thesaurus/` demande le
+  mot de passe.
 
 ## La recherche et la hiérarchie ne montrent pas ce qu'on attend (2026-12-09)
 

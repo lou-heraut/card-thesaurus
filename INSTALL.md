@@ -29,11 +29,31 @@ chemin dans le site HTTPS de card-api, derrière un mot de passe.
 ```bash
 git clone https://github.com/lou-heraut/card-thesaurus.git
 cd card-thesaurus
+ss -ltn | grep ':8002 '   # rien ne doit répondre, sinon régler THESAURUS_PORT
+free -h                   # il faut environ 350 Mio de libre (cf. plus bas)
 make env       # puis éditer .env : PUBLIC_URL, et THESAURUS_PORT si 8002 est pris
 make up
 make status
 make apache    # deux fois la première fois, cf. ci-dessous
 ```
+
+`make up` doit joindre GitHub (`github.com`,
+`raw.githubusercontent.com`), Quay (`quay.io`, l'image de Skosmos),
+Maven Central (`repo1.maven.org`, Fuseki) et Docker Hub (l'image Java).
+card-api n'emploie que les premiers et le dernier : si la VM filtre ses
+sorties, l'erreur nomme l'adresse refusée. Les recettes n'exigent pas
+BuildKit, essayé avec l'ancien constructeur de Docker le 2026-12-09.
+
+**Les ports.** Sur une machine, chaque programme qui attend des
+connexions écoute sur un numéro qui lui est propre. Apache écoute le
+monde sur 80 et 443, et passe chaque demande au service concerné, qui
+écoute sur la boucle locale (`127.0.0.1`), invisible de l'extérieur. Sur
+la VM de card-api, 8000 et 8001 sont déjà pris par deux autres services
+(relevé dans leurs dépôts le 2026-12-09), d'où 8002 pour Skosmos. Fuseki
+n'en prend aucun : seul Skosmos lui parle, par le réseau privé que
+Docker crée entre les conteneurs d'un même projet, où il le joint sous
+le nom `fuseki`. Personne d'autre ne peut donc l'interroger, et il ne
+peut entrer en conflit avec aucun port.
 
 `PUBLIC_URL` est l'adresse complète, par exemple
 `https://api.example.org/thesaurus/`. `make apache` en tire le site
